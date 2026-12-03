@@ -1,1 +1,16 @@
-[]
+[
+  { "id": 1,  "date": "2026-11-17", "routineId": 2, "routineName": "Pull Day A", "minutes": 50, "sets": 16, "volumeKg": 7800,  "kcal": 520, "muscles": { "chest": 0,  "back": 12, "legs": 0,  "cardio": 2, "core": 2 } },
+  { "id": 2,  "date": "2026-11-18", "routineId": 3, "routineName": "Leg Day B",  "minutes": 62, "sets": 18, "volumeKg": 15200, "kcal": 600, "muscles": { "chest": 0,  "back": 0,  "legs": 12, "cardio": 3, "core": 3 } },
+  { "id": 3,  "date": "2026-11-19", "routineId": 1, "routineName": "Push Day A", "minutes": 46, "sets": 18, "volumeKg": 9400,  "kcal": 430, "muscles": { "chest": 14, "back": 0,  "legs": 0,  "cardio": 2, "core": 2 } },
+  { "id": 4,  "date": "2026-11-20", "routineId": 2, "routineName": "Pull Day A", "minutes": 52, "sets": 17, "volumeKg": 8100,  "kcal": 545, "muscles": { "chest": 0,  "back": 12, "legs": 0,  "cardio": 3, "core": 2 } },
+  { "id": 5,  "date": "2026-11-21", "routineId": 3, "routineName": "Leg Day B",  "minutes": 66, "sets": 18, "volumeKg": 14800, "kcal": 640, "muscles": { "chest": 0,  "back": 0,  "legs": 13, "cardio": 2, "core": 3 } },
+  { "id": 6,  "date": "2026-11-23", "routineId": 1, "routineName": "Push Day A", "minutes": 49, "sets": 19, "volumeKg": 9800,  "kcal": 450, "muscles": { "chest": 15, "back": 0,  "legs": 0,  "cardio": 2, "core": 2 } },
+  { "id": 7,  "date": "2026-11-24", "routineId": 2, "routineName": "Pull Day A", "minutes": 51, "sets": 17, "volumeKg": 8300,  "kcal": 535, "muscles": { "chest": 0,  "back": 13, "legs": 0,  "cardio": 2, "core": 2 } },
+  { "id": 8,  "date": "2026-11-25", "routineId": 3, "routineName": "Leg Day B",  "minutes": 64, "sets": 18, "volumeKg": 15600, "kcal": 610, "muscles": { "chest": 0,  "back": 0,  "legs": 12, "cardio": 3, "core": 3 } },
+  { "id": 9,  "date": "2026-11-26", "routineId": 1, "routineName": "Push Day A", "minutes": 48, "sets": 19, "volumeKg": 9100,  "kcal": 420, "muscles": { "chest": 14, "back": 0,  "legs": 0,  "cardio": 2, "core": 3 } },
+  { "id": 10, "date": "2026-11-27", "routineId": 2, "routineName": "Pull Day A", "minutes": 52, "sets": 16, "volumeKg": 7950,  "kcal": 540, "muscles": { "chest": 0,  "back": 12, "legs": 0,  "cardio": 2, "core": 2 } },
+  { "id": 11, "date": "2026-11-28", "routineId": 3, "routineName": "Leg Day B",  "minutes": 70, "sets": 20, "volumeKg": 16100, "kcal": 720, "muscles": { "chest": 0,  "back": 0,  "legs": 14, "cardio": 3, "core": 3 } },
+  { "id": 12, "date": "2026-11-30", "routineId": 1, "routineName": "Push Day A", "minutes": 47, "sets": 19, "volumeKg": 9650,  "kcal": 440, "muscles": { "chest": 15, "back": 0,  "legs": 0,  "cardio": 2, "core": 2 } },
+  { "id": 13, "date": "2026-12-01", "routineId": 2, "routineName": "Pull Day A", "minutes": 50, "sets": 18, "volumeKg": 8200,  "kcal": 530, "muscles": { "chest": 0,  "back": 13, "legs": 0,  "cardio": 3, "core": 2 } },
+  { "id": 14, "date": "2026-12-02", "routineId": 3, "routineName": "Leg Day B",  "minutes": 63, "sets": 18, "volumeKg": 14900, "kcal": 615, "muscles": { "chest": 0,  "back": 0,  "legs": 13, "cardio": 2, "core": 3 } }
+]
