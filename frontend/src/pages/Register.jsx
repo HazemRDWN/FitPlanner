@@ -1,3 +1,5 @@
+import AuthForm from "../components/auth/AuthForm";
+
 export default function Register() {
-  return <div>Register</div>
+	return <AuthForm isRegister />;
 }
