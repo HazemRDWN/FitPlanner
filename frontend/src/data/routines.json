@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "name": "Push Day A",
+    "schedule": ["mon", "thu"],
+    "items": [
+      { "exerciseId": 1, "sets": 4, "reps": 8, "rest": 120 },
+      { "exerciseId": 2, "sets": 3, "reps": 10, "rest": 90 },
+      { "exerciseId": 3, "sets": 3, "reps": 8, "rest": 90 },
+      { "exerciseId": 7, "sets": 3, "reps": 12, "rest": 60 },
+      { "exerciseId": 8, "sets": 3, "reps": 10, "rest": 60 }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Pull Day A",
+    "schedule": ["tue", "fri"],
+    "items": [
+      { "exerciseId": 10, "sets": 4, "reps": 8, "rest": 120 },
+      { "exerciseId": 12, "sets": 3, "reps": 6, "rest": 120 },
+      { "exerciseId": 11, "sets": 3, "reps": 10, "rest": 90 },
+      { "exerciseId": 16, "sets": 2, "reps": 10, "rest": 60 }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Leg Day B",
+    "schedule": ["wed", "sat"],
+    "items": [
+      { "exerciseId": 13, "sets": 4, "reps": 6, "rest": 150 },
+      { "exerciseId": 14, "sets": 3, "reps": 8, "rest": 120 },
+      { "exerciseId": 4, "sets": 3, "reps": 12, "rest": 90 },
+      { "exerciseId": 15, "sets": 3, "reps": 45, "rest": 45 }
+    ]
+  }
+]
