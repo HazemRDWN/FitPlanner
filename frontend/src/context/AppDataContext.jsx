@@ -118,6 +118,17 @@ export function AppDataProvider({ children }) {
 
   }
 
+  function addHistory(entry) {
+
+    const newEntry = {
+      ...entry,
+      id: Date.now()
+    };
+
+    setHistory((prev) => [newEntry, ...prev]);
+
+  }
+
   const value = {
 
     exercises,
@@ -128,7 +139,8 @@ export function AppDataProvider({ children }) {
     saveRoutine,
     deleteRoutine,
     addToRoutine,
-    history
+    history,
+    addHistory
     
   };
 
