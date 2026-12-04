@@ -1,9 +1,14 @@
 import { NavLink } from 'react-router-dom'
 import { links } from './NavLinks'
+import { useAuth } from '../../context/AuthContext'
+import { useAppData } from '../../context/AppDataContext'
+import { getStreak } from '../../utils/stats'
 
 export default function MobileDrawer({open, onClose}) {  
-  const name = 'Youssef A.'
-  const streak = 12
+  const { user } = useAuth()
+  const { history } = useAppData()
+  const name = user? user.name : 'Guest'
+  const streak = getStreak(history)
   const initials = name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()
   
   if(!open) return null
@@ -19,7 +24,7 @@ export default function MobileDrawer({open, onClose}) {
         <div>
           <div className="mb-6 flex items-center justify-between">
             <p className="font-mono text-muted">MENU</p>
-            <button aria-label="Close menu" onClick={onClose} className="flex size-12 items-center justify-center rounded-control bg-surface-2">
+            <button type='button' aria-label="Close menu" onClick={onClose} className="flex size-12 items-center justify-center rounded-control bg-surface-2">
               <img src="/assets/menu/close-accent-soft.svg" alt="" className="size-6" />
             </button>
           </div>
