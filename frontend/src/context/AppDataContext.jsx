@@ -19,7 +19,7 @@ export function AppDataProvider({ children }) {
     const newExercise = {
 
       ...exercise,
-      id: crypto.randomUUID(),
+      id: Date.now(),
       custom: true
 
     };
@@ -44,7 +44,78 @@ export function AppDataProvider({ children }) {
       prev.filter((exercise) => exercise.id !== id)
 
     );
-    
+
+    setRoutines((prev) =>
+      prev.map((routine) => ({
+        ...routine,
+        items: routine.items.filter(
+          (item) => item.exerciseId !== id
+        ),
+      }))
+    );
+
+  }
+
+  function saveRoutine(routine) {
+
+    if (routine.id) {
+      setRoutines((prev) =>
+        prev.map((existing) =>
+          existing.id === routine.id ? routine : existing
+        )
+      );
+      return;
+
+    }
+
+    const newRoutine = {
+
+      ...routine,
+      id: Date.now(),
+      
+    };
+
+    setRoutines((prev) => [...prev, newRoutine]);
+
+  }
+
+  function deleteRoutine(id) {
+
+    setRoutines((prev) =>
+      prev.filter((routine) => routine.id !== id)
+    );
+
+  }
+
+  function addToRoutine(routineId, item) {
+
+    setRoutines((prev) =>
+      prev.map((routine) => {
+        if (routine.id !== routineId) {
+          return routine;
+        }
+
+        const alreadyExists = routine.items.some((existing) => existing.exerciseId === item.exerciseId);
+
+        if (alreadyExists) {
+
+          return {
+            ...routine,
+            items: routine.items.map((existing) =>
+              existing.exerciseId === item.exerciseId ? { ...existing, ...item } : existing)
+          };
+
+        }
+
+        return {
+          
+          ...routine,
+          items: [...routine.items, item]
+
+        };
+      })
+    );
+
   }
 
   const value = {
@@ -54,6 +125,9 @@ export function AppDataProvider({ children }) {
     updateExercise,
     deleteExercise,
     routines,
+    saveRoutine,
+    deleteRoutine,
+    addToRoutine,
     history
     
   };
