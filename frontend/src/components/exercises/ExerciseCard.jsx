@@ -17,6 +17,8 @@ export default function ExerciseCard({
 }) {
   const { id, name, muscle, equipment, difficulty, image, custom } = exercise;
 
+  const dotColor = DIFFICULTY_DOT[difficulty] ?? "bg-muted";
+
   const badge = (
 
     <p className="flex shrink-0 items-center gap-1.5 text-[11px] font-semibold">
@@ -102,7 +104,7 @@ export default function ExerciseCard({
             : "flex size-11 shrink-0 items-center justify-center rounded-control border-2 border-accent bg-surface-1 text-xl font-semibold shadow-glow lg:hidden"
         }
       >
-        {isAdded ? "Added" : "Add"}
+        {isAdded ? "✓" : "+"}
       </button>
 
     </article>
