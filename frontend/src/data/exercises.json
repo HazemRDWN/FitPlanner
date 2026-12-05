@@ -6,7 +6,7 @@
     "equipment": "Barbell",
     "difficulty": "Intermediate",
     "kcalPerMin": 6,
-    "image": "/assets/exercises/barbell-bench-press.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Lie flat on the bench with your eyes under the bar and your feet planted on the floor.",
@@ -32,7 +32,7 @@
     "equipment": "Dumbbell",
     "difficulty": "Intermediate",
     "kcalPerMin": 6,
-    "image": "/assets/exercises/incline-dumbbell-press.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Set the bench to a 30 degree incline and sit with a dumbbell on each thigh.",
@@ -58,7 +58,7 @@
     "equipment": "Barbell",
     "difficulty": "Intermediate",
     "kcalPerMin": 6,
-    "image": "/assets/exercises/overhead-press.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Stand with the bar resting on your front shoulders and your grip just outside shoulder width.",
@@ -84,7 +84,7 @@
     "equipment": "Machine",
     "difficulty": "Beginner",
     "kcalPerMin": 7,
-    "image": "/assets/exercises/leg-press.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Sit in the machine with your back and hips flat against the pad.",
@@ -110,7 +110,7 @@
     "equipment": "Barbell",
     "difficulty": "Advanced",
     "kcalPerMin": 8,
-    "image": "/assets/exercises/push-press.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Start with the bar on your front shoulders and your feet about hip width apart.",
@@ -136,7 +136,7 @@
     "equipment": "Machine",
     "difficulty": "Beginner",
     "kcalPerMin": 5,
-    "image": "/assets/exercises/machine-chest-press.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Adjust the seat so the handles line up with the middle of your chest.",
@@ -162,7 +162,7 @@
     "equipment": "Dumbbell",
     "difficulty": "Intermediate",
     "kcalPerMin": 6,
-    "image": "/assets/exercises/arnold-press.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Sit with a dumbbell in each hand at chest height and your palms facing you.",
@@ -188,7 +188,7 @@
     "equipment": "Barbell",
     "difficulty": "Intermediate",
     "kcalPerMin": 6,
-    "image": "/assets/exercises/close-grip-bench-press.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Lie on the bench and grip the bar with your hands about shoulder width apart.",
@@ -214,7 +214,7 @@
     "equipment": "Dumbbell",
     "difficulty": "Beginner",
     "kcalPerMin": 5,
-    "image": "/assets/exercises/dumbbell-floor-press.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Lie on the floor with your knees bent and a dumbbell in each hand over your chest.",
@@ -240,7 +240,7 @@
     "equipment": "Barbell",
     "difficulty": "Intermediate",
     "kcalPerMin": 7,
-    "image": "/assets/exercises/barbell-row.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Stand with your feet hip width apart and hinge forward until your torso is almost parallel to the floor.",
@@ -266,7 +266,7 @@
     "equipment": "Machine",
     "difficulty": "Beginner",
     "kcalPerMin": 5,
-    "image": "/assets/exercises/lat-pulldown.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Sit down and secure your thighs under the pads, then grab the bar with a wide overhand grip.",
@@ -292,7 +292,7 @@
     "equipment": "Bodyweight",
     "difficulty": "Advanced",
     "kcalPerMin": 8,
-    "image": "/assets/exercises/pull-up.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Hang from the bar with an overhand grip slightly wider than your shoulders.",
@@ -318,7 +318,7 @@
     "equipment": "Barbell",
     "difficulty": "Intermediate",
     "kcalPerMin": 9,
-    "image": "/assets/exercises/back-squat.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Set the bar on your upper back, grip it firmly and step back from the rack.",
@@ -344,7 +344,7 @@
     "equipment": "Barbell",
     "difficulty": "Intermediate",
     "kcalPerMin": 8,
-    "image": "/assets/exercises/romanian-deadlift.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Stand holding the bar at hip height with your feet hip width apart.",
@@ -370,7 +370,7 @@
     "equipment": "Bodyweight",
     "difficulty": "Beginner",
     "kcalPerMin": 4,
-    "image": "/assets/exercises/plank.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Place your forearms on the floor with your elbows directly under your shoulders.",
@@ -396,7 +396,7 @@
     "equipment": "Machine",
     "difficulty": "Beginner",
     "kcalPerMin": 10,
-    "image": "/assets/exercises/rowing-machine.jpg",
+    "image": "/assets/exercises/generic.jpeg",
     "video": "",
     "steps": [
       "Sit on the seat, strap your feet in and grab the handle with your arms straight.",
