@@ -2,6 +2,7 @@ import { useState } from 'react'
 import SelectField from '../components/ui/SelectField'
 import { useAppData } from '../context/AppDataContext'
 import { Link } from 'react-router-dom'
+import Pagination from '../components/ui/Pagination'
 
 const routineColors = { 'Push Day A': 'bg-accent', 'Pull Day A': 'bg-info', 'Leg Day B': 'bg-success' }
 
@@ -10,31 +11,34 @@ export default function History() {
   const [range, setRange] = useState('30')      // '7' | '30' | 'all'
   const [routine, setRoutine] = useState('all') // 'all' or a routine name
   const [format, setFormat] = useState('csv')   // 'csv' | 'json'
+  const [page, setPage] = useState(1)
+  const [newestFirst, setNewestFirst] = useState(true)
   const today = new Date()
 
+  
   const filtered = history.filter((w) => {
     const daysAgo = (today - new Date(w.date)) / (1000 * 60 * 60 * 24)
     const inRange = range === 'all' || daysAgo <= Number(range)
     const matchesRoutine = routine === 'all' || w.routineName === routine
     return inRange && matchesRoutine
-  }).sort((a, b) => b.date.localeCompare(a.date))
-
+  }).sort((a, b) => newestFirst ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date))
+  
   const totalWorkouts = filtered.length
   const totalMinutes = filtered.reduce((sum, w) => sum + w.minutes, 0)
   const totalKcal = filtered.reduce((sum, w) => sum + w.kcal, 0)
   const hours = Math.floor(totalMinutes / 60)
   const mins = totalMinutes % 60
-
+  
   function handleDownload(){
     const header = 'date,routine,minutes,sets,volumeKg,kcal'
     const rows = filtered.map((w) => [w.date, w.routineName, w.minutes, w.sets, w.volumeKg, w.kcal].join(','))
     const csv = [header, ...rows].join('\n')
-
+    
     const text = format === 'json' ? JSON.stringify(filtered, null, 2) : csv
     const type = format === 'json' ? 'application/json' : 'text/csv'
-
+    
     const blob = new Blob([text], { type })
-
+    
     const url = URL.createObjectURL(blob)   // a temporary address for the Blob
     const a = document.createElement('a')
     a.href = url
@@ -42,11 +46,15 @@ export default function History() {
     a.click()
     URL.revokeObjectURL(url)
   }
-
+  
   function formatDate(dateString, upper = true) {
     const text = new Date(dateString).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
     return upper ? text.toUpperCase() : text
   }
+  
+  const PER_PAGE = 8
+  const totalPages = Math.ceil(filtered.length / PER_PAGE)
+  const pageItems = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE)
 
   return (
     <div>
@@ -59,14 +67,14 @@ export default function History() {
           </div>
           <div className="grid grid-cols-2 gap-3 lg:flex lg:flex-row">
             <div className="flex flex-col gap-1.5">
-              <SelectField label="RANGE" value={range} onChange={(e) => setRange(e.target.value)} options={[
+              <SelectField label="RANGE" role="button" value={range} onChange={(e) => {setRange(e.target.value); setPage(1)}} options={[
                 {value: '7', label: 'Last 7 days'},
                 {value: '30', label: 'Last 30 days'},
                 {value: 'all', label: 'All time'}
               ]} />
             </div>
             <div className="flex flex-col gap-1.5">
-              <SelectField label="ROUTINE" value={routine} onChange={(e) => setRoutine(e.target.value)}>
+              <SelectField label="ROUTINE" role="button" value={routine} onChange={(e) => {setRoutine(e.target.value); setPage(1)}}>
                 <option value="all">All routines</option>
                 {routines.map((r) => (
                   <option key={r.id} value={r.name}>{r.name}</option>
@@ -96,12 +104,12 @@ export default function History() {
             <h2 id="export-title" className="font-display text-xl font-bold">Export history</h2>
             <fieldset className="grid grid-cols-2 gap-2.5">
               <legend className="sr-only">File format</legend>
-              <label className="flex h-12 items-center justify-center gap-2 rounded-control border-2 border-line bg-surface-2 font-bold has-checked:border-accent">
-                <input type="radio" name="format" value="csv" checked={format === 'csv'} onChange={() => setFormat('csv')} className="size-4 accent-accent" />
+              <label role="button" className="flex h-12 items-center justify-center gap-2 rounded-control border-2 border-line bg-surface-2 font-bold has-checked:border-accent">
+                <input type="radio" role="button" name="format" value="csv" checked={format === 'csv'} onChange={() => setFormat('csv')} className="size-4 accent-accent" />
                 CSV
               </label>
-              <label className="flex h-12 items-center justify-center gap-2 rounded-control border-2 border-line bg-surface-2 font-bold has-checked:border-accent">
-                <input type="radio" name="format" value="json" checked={format === 'json'} onChange={() => setFormat('json')} className="size-4 accent-accent" />
+              <label role="button" className="flex h-12 items-center justify-center gap-2 rounded-control border-2 border-line bg-surface-2 font-bold has-checked:border-accent">
+                <input type="radio" role="button" name="format" value="json" checked={format === 'json'} onChange={() => setFormat('json')} className="size-4 accent-accent" />
                 JSON
               </label>
             </fieldset>
@@ -120,7 +128,12 @@ export default function History() {
             <table className="w-full min-w-[760px] text-left">
               <thead>
                 <tr className="border-b border-surface-2 font-mono text-sm text-muted">
-                  <th scope="col" className="px-3 py-4 font-normal text-accent-soft">DATE ▾</th>
+                  <th scope="col" aria-sort={newestFirst ? 'descending' : 'ascending'} className="px-3 py-4 font-normal">
+                    <button type="button" onClick={() => { setNewestFirst(!newestFirst); setPage(1) }}
+                            className="inline-flex items-center gap-1.5 text-accent-soft">
+                      DATE {newestFirst ? '▾' : '▴'}
+                    </button>
+                  </th>
                   <th scope="col" className="px-3 py-4 font-normal">ROUTINE</th>
                   <th scope="col" className="px-3 py-4 font-normal">DURATION</th>
                   <th scope="col" className="px-3 py-4 font-normal">SETS</th>
@@ -132,7 +145,7 @@ export default function History() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((r) => (
+                {pageItems.map((r) => (
                   <tr key={r.id} className="border-b border-surface-2">
                     <td className="px-3 py-3.5 font-mono text-muted">{formatDate(r.date)}</td>
                     <th scope="row" className="px-3 py-3.5 font-semibold">
@@ -158,7 +171,7 @@ export default function History() {
         </section>
 
         <ul aria-label="Completed workouts" className="flex flex-col gap-2.5 lg:hidden">
-          {filtered.map((r) => (
+          {pageItems.map((r) => (
             <li key={r.id}>
               <Link to={`/routines/${r.routineId}/edit`} aria-label={`Edit ${r.routineName}`} className="flex flex-row items-center gap-3.5 rounded-control bg-surface-2 px-4 py-3.5">
                 <span className={`size-3 shrink-0 rounded-full ${routineColors[r.routineName] ?? 'bg-muted'}`}></span>
@@ -172,6 +185,7 @@ export default function History() {
             </li>
           ))}
         </ul>
+        <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} totalItems={filtered.length} pageSize={PER_PAGE} />
       </div>
     </div>
   )
