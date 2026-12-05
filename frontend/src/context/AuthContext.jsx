@@ -35,8 +35,16 @@ export function AuthProvider({ children }) {
 		setEmail(null);
 	}
 
+	function updateUser(changes) {
+		setAccounts((previous) =>
+			previous.map((entry) =>
+			entry.email === email ? { ...entry, ...changes } : entry
+			)
+		);
+	}
+
 	return (
-		<AuthContext.Provider value={{ user, login, register, logout }}>
+		<AuthContext.Provider value={{ user, login, register, logout, updateUser }}>
 			{children}
 		</AuthContext.Provider>
 	);
