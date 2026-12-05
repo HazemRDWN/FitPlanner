@@ -13,6 +13,7 @@ import Register from "./pages/Register";
 import RoutineBuilder from "./pages/RoutineBuilder";
 import Settings from "./pages/Settings";
 import Workout from "./pages/Workout";
+import Routines from './pages/Routines'
 
 export default function App() {
 	return (
@@ -29,6 +30,7 @@ export default function App() {
 						<Route path="/dashboard" element={<Dashboard />} />
 						<Route path="/exercises" element={<Exercises />} />
 						<Route path="/exercises/:id" element={<ExerciseDetail />} />
+						<Route path="/routines" element={<Routines />} />
 						<Route path="/routines/new" element={<RoutineBuilder />} />
 						<Route path="/routines/:id/edit" element={<RoutineBuilder />} />
 						<Route path="/workout/:routineId" element={<Workout />} />
