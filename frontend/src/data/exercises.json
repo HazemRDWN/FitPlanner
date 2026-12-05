@@ -5,6 +5,7 @@
     "muscle": "Chest",
     "equipment": "Barbell",
     "difficulty": "Intermediate",
+    "kcalPerMin": 6,
     "image": "/assets/exercises/barbell-bench-press.jpg",
     "video": "",
     "steps": [
@@ -30,6 +31,7 @@
     "muscle": "Chest",
     "equipment": "Dumbbell",
     "difficulty": "Intermediate",
+    "kcalPerMin": 6,
     "image": "/assets/exercises/incline-dumbbell-press.jpg",
     "video": "",
     "steps": [
@@ -55,6 +57,7 @@
     "muscle": "Shoulders",
     "equipment": "Barbell",
     "difficulty": "Intermediate",
+    "kcalPerMin": 6,
     "image": "/assets/exercises/overhead-press.jpg",
     "video": "",
     "steps": [
@@ -80,6 +83,7 @@
     "muscle": "Legs",
     "equipment": "Machine",
     "difficulty": "Beginner",
+    "kcalPerMin": 7,
     "image": "/assets/exercises/leg-press.jpg",
     "video": "",
     "steps": [
@@ -105,6 +109,7 @@
     "muscle": "Shoulders",
     "equipment": "Barbell",
     "difficulty": "Advanced",
+    "kcalPerMin": 8,
     "image": "/assets/exercises/push-press.jpg",
     "video": "",
     "steps": [
@@ -130,6 +135,7 @@
     "muscle": "Chest",
     "equipment": "Machine",
     "difficulty": "Beginner",
+    "kcalPerMin": 5,
     "image": "/assets/exercises/machine-chest-press.jpg",
     "video": "",
     "steps": [
@@ -155,6 +161,7 @@
     "muscle": "Shoulders",
     "equipment": "Dumbbell",
     "difficulty": "Intermediate",
+    "kcalPerMin": 6,
     "image": "/assets/exercises/arnold-press.jpg",
     "video": "",
     "steps": [
@@ -180,6 +187,7 @@
     "muscle": "Triceps",
     "equipment": "Barbell",
     "difficulty": "Intermediate",
+    "kcalPerMin": 6,
     "image": "/assets/exercises/close-grip-bench-press.jpg",
     "video": "",
     "steps": [
@@ -205,6 +213,7 @@
     "muscle": "Chest",
     "equipment": "Dumbbell",
     "difficulty": "Beginner",
+    "kcalPerMin": 5,
     "image": "/assets/exercises/dumbbell-floor-press.jpg",
     "video": "",
     "steps": [
@@ -230,6 +239,7 @@
     "muscle": "Back",
     "equipment": "Barbell",
     "difficulty": "Intermediate",
+    "kcalPerMin": 7,
     "image": "/assets/exercises/barbell-row.jpg",
     "video": "",
     "steps": [
@@ -255,6 +265,7 @@
     "muscle": "Back",
     "equipment": "Machine",
     "difficulty": "Beginner",
+    "kcalPerMin": 5,
     "image": "/assets/exercises/lat-pulldown.jpg",
     "video": "",
     "steps": [
@@ -280,6 +291,7 @@
     "muscle": "Back",
     "equipment": "Bodyweight",
     "difficulty": "Advanced",
+    "kcalPerMin": 8,
     "image": "/assets/exercises/pull-up.jpg",
     "video": "",
     "steps": [
@@ -305,6 +317,7 @@
     "muscle": "Legs",
     "equipment": "Barbell",
     "difficulty": "Intermediate",
+    "kcalPerMin": 9,
     "image": "/assets/exercises/back-squat.jpg",
     "video": "",
     "steps": [
@@ -330,6 +343,7 @@
     "muscle": "Legs",
     "equipment": "Barbell",
     "difficulty": "Intermediate",
+    "kcalPerMin": 8,
     "image": "/assets/exercises/romanian-deadlift.jpg",
     "video": "",
     "steps": [
@@ -355,6 +369,7 @@
     "muscle": "Core",
     "equipment": "Bodyweight",
     "difficulty": "Beginner",
+    "kcalPerMin": 4,
     "image": "/assets/exercises/plank.jpg",
     "video": "",
     "steps": [
@@ -380,6 +395,7 @@
     "muscle": "Cardio",
     "equipment": "Machine",
     "difficulty": "Beginner",
+    "kcalPerMin": 10,
     "image": "/assets/exercises/rowing-machine.jpg",
     "video": "",
     "steps": [
