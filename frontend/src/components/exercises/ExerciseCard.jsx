@@ -84,7 +84,7 @@ export default function ExerciseCard({
               </button>
             )}
             {onDelete && (
-              <button type="button" onClick={() => onDelete(exercise)} className="flex min-h-9 flex-1 items-center justify-center rounded-control border-2 border-danger bg-surface-1 px-3 text-xs font-semibold text-danger">
+              <button type="button" onClick={() => onDelete(exercise)} className="flex min-h-9 flex-1 items-center justify-center rounded-control border-2 border-error bg-surface-1 px-3 text-xs font-semibold text-error">
                 Delete
               </button>
             )}
