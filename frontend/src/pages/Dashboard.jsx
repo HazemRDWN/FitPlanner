@@ -306,7 +306,6 @@ export default function Dashboard() {
         <div className="col-span-2 flex flex-col gap-3 lg:order-last lg:col-span-7 lg:gap-4 lg:rounded-control lg:bg-surface-1 lg:p-6">
           <div className="flex items-baseline justify-between">
             <h2 className="font-display text-[18px] lg:text-[20px]">Recent workouts</h2>
-            {/* Link, not <a href>, so there's no page reload */}
             <Link to="/history" className="text-sm font-semibold text-accent-soft underline">
               View all
             </Link>
