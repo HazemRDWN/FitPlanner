@@ -7,7 +7,7 @@ import TextField from "../ui/TextField";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const linkStyle =
-	"rounded-sm font-semibold text-accent-soft underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft";
+	"rounded-sm font-semibold text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft";
 
 export default function AuthForm({ isRegister = false }) {
 	const { user, login, register } = useAuth();
@@ -78,7 +78,7 @@ export default function AuthForm({ isRegister = false }) {
 						alt=""
 						className="hidden size-9 light:block"
 					/>
-					<span className="font-display text-[22px] font-bold text-fg">
+					<span className="font-display text-[22px] font-bold text-fg no-underline">
 						FITPLANNER
 					</span>
 				</Link>
