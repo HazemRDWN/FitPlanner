@@ -105,15 +105,8 @@ function WorkoutSession({ routine, exercises, addHistory }) {
 			return;
 		}
 
-		// Hazem: expose addHistory(entry) from useAppData when persistence is ready.
-		if (typeof addHistory !== "function") {
-			setFinishError(
-				"Workout history is not available yet. Your sets are still on this page.",
-			);
-			return;
-		}
-
 		const muscles = { chest: 0, back: 0, legs: 0, cardio: 0, core: 0 };
+		const bests = {};
 		let volumeKg = 0;
 		for (const { exercise, sets } of groups) {
 			const muscle = exercise?.muscle?.trim().toLowerCase();
@@ -123,7 +116,15 @@ function WorkoutSession({ routine, exercises, addHistory }) {
 				if (muscle)
 					muscles[muscle] =
 						(Object.hasOwn(muscles, muscle) ? muscles[muscle] : 0) + 1;
-				volumeKg += Number(log.weight || 0) * Number(log.reps ?? set.reps);
+				const weight = Number(log.weight || 0);
+				if (
+					exercise &&
+					Number.isFinite(weight) &&
+					weight > (bests[exercise.id] ?? 0)
+				) {
+					bests[exercise.id] = weight;
+				}
+				volumeKg += weight * Number(log.reps ?? set.reps);
 			}
 		}
 
@@ -147,12 +148,13 @@ function WorkoutSession({ routine, exercises, addHistory }) {
 			volumeKg: Math.round(volumeKg * 100) / 100,
 			kcal: minutes * 5, // Demo estimate for moderate activity.
 			muscles,
+			bests,
 		});
 		navigate("/dashboard", { replace: true });
 	}
 
 	return (
-		<main className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6 lg:py-10">
+		<div className="mx-auto max-w-6xl space-y-5 py-6">
 			<header className="flex flex-wrap items-end justify-between gap-4">
 				<div>
 					<Chip>ACTIVE WORKOUT</Chip>
@@ -285,6 +287,6 @@ function WorkoutSession({ routine, exercises, addHistory }) {
 					))}
 				</div>
 			</div>
-		</main>
+		</div>
 	);
 }
