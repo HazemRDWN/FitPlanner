@@ -11,8 +11,7 @@ export default function ExerciseDetail() {
   const [favorites, setFavorites] = useLocalStorage('fitplanner:favorites', [])
   const [showModal, setShowModal] = useState(false)
   const plan = routines.flatMap((r) => r.items).find((item) => item.exerciseId === exercise?.id)
-  const videoSrc = exercise.video || '/assets/videos/placeholder.mp4'
-
+  
   if(!exercise){
     return(
       <section className="flex py-24 flex-col items-center justify-center gap-4 px-5 text-center">
@@ -25,7 +24,8 @@ export default function ExerciseDetail() {
       </section>
     )
   }
-
+  
+  const videoSrc = exercise.video || '/assets/videos/placeholder.mp4'
   const isCompound = exercise.targets.length > 1
   const isFavorite = favorites.includes(exercise.id)
   const best = history.reduce((highest, entry) => Math.max(highest, entry.bests?.[exercise.id] ?? 0), 0)
