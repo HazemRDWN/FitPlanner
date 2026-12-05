@@ -11,6 +11,7 @@ export default function ExerciseDetail() {
   const [favorites, setFavorites] = useLocalStorage('fitplanner:favorites', [])
   const [showModal, setShowModal] = useState(false)
   const plan = routines.flatMap((r) => r.items).find((item) => item.exerciseId === exercise?.id)
+  const videoSrc = exercise.video || '/assets/videos/placeholder.mp4'
 
   if(!exercise){
     return(
@@ -76,12 +77,10 @@ export default function ExerciseDetail() {
         </div>
         <div className="flex flex-col lg:flex-row lg:justify-between lg:gap-3">
           <div>
-            {exercise.video &&
-              <video aria-label={`${exercise.name} demonstration (no sound)`} aria-describedby="instructions" className="w-full rounded-control lg:max-w-[660px] lg:max-h-auto" controls preload="metadata">
-                <source src={exercise.video} type="video/mp4" />
-                Your browser doesn't support this format
-              </video>
-            }
+            <video aria-label={`${exercise.name} demonstration (no sound)`} aria-describedby="instructions" className="w-full rounded-control lg:max-w-[660px] lg:max-h-auto" controls preload="metadata">
+              <source src={videoSrc} type="video/mp4" />
+              Your browser doesn't support this format
+            </video>
             <div className="lg:hidden">
               <h1 className="font-display text-2xl">{exercise.name}</h1>
               <div className="flex flex-row flex-wrap justify-start gap-3 items-center mt-2">
@@ -108,8 +107,8 @@ export default function ExerciseDetail() {
                 <p className="font-body font-bold text-lg">{plan ? `${plan.rest} s` : '—'}</p>
               </div>
               <div className="flex flex-col rounded-control justify-center items-start bg-surface-2 p-3">
-                <p className="font-mono text-xs text-muted">YOUR BEST</p>
-                <p className="font-body font-bold text-lg">{bestLabel}</p>
+                <p className="font-mono text-xs text-muted">BEST</p>
+                <p className="font-body font-bold text-lg">{bestLabel ? bestLabel : '—'}</p>
               </div>
             </div>
             <article id="instructions" className="flex flex-col items-start justify-center p-4 rounded-card bg-surface-1 min-h-auto gap-3 lg:mt-4 lg:max-w-[660px] lg:mb-10">
@@ -170,11 +169,11 @@ export default function ExerciseDetail() {
                   </div>
                   <div className="flex flex-col justify-center items-start">
                     <p className="font-mono text-xs text-muted">EST. BURN</p>
-                    <p className="font-body text-lg">—</p>
+                    <p className="font-body text-lg">{exercise.kcalPerMin ? `≈ ${exercise.kcalPerMin} kcal / min` : '—'}</p>
                   </div>
                   <div className="flex flex-col justify-center items-start ml-15">
                     <p className="font-mono text-xs text-muted">YOUR BEST</p>
-                    <p className="font-body text-lg">{bestLabel}</p>
+                    <p className="font-body text-lg">{bestLabel ? bestLabel : '—'}</p>
                   </div>
                 </div>
               </article>
