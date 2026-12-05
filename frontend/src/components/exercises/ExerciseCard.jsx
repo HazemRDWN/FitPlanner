@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 
 const DIFFICULTY_DOT = {
+
   Beginner: "bg-info",
   Intermediate: "bg-success",
   Advanced: "bg-accent",
+  
 };
 
 export default function ExerciseCard({
