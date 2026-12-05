@@ -108,8 +108,8 @@ export default function ExerciseDetail() {
                 <p className="font-body font-bold text-lg">{plan ? `${plan.rest} s` : '—'}</p>
               </div>
               <div className="flex flex-col rounded-control justify-center items-start bg-surface-2 p-3">
-                <p className="font-mono text-xs text-muted">YOUR BEST</p>
-                <p className="font-body font-bold text-lg">{bestLabel}</p>
+                <p className="font-mono text-xs text-muted">BEST</p>
+                <p className="font-body font-bold text-lg">{bestLabel ? bestLabel : '—'}</p>
               </div>
             </div>
             <article id="instructions" className="flex flex-col items-start justify-center p-4 rounded-card bg-surface-1 min-h-auto gap-3 lg:mt-4 lg:max-w-[660px] lg:mb-10">
@@ -174,7 +174,7 @@ export default function ExerciseDetail() {
                   </div>
                   <div className="flex flex-col justify-center items-start ml-15">
                     <p className="font-mono text-xs text-muted">YOUR BEST</p>
-                    <p className="font-body text-lg">{bestLabel}</p>
+                    <p className="font-body text-lg">{bestLabel ? bestLabel : '—'}</p>
                   </div>
                 </div>
               </article>
