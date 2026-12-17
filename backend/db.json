@@ -1,4 +1,7 @@
 {
+  "users": [
+    { "id": 1, "name": "Demo User", "email": "demo@fitplanner.app", "password": "Demo1234" }
+  ],
   "exercises": [
     {
       "id": 1,
@@ -612,6 +615,7 @@
   "routines": [
     {
       "id": 1,
+      "userId": 1,
       "name": "Push Day A",
       "schedule": [
         "mon",
@@ -652,6 +656,7 @@
     },
     {
       "id": 2,
+      "userId": 1,
       "name": "Pull Day A",
       "schedule": [
         "tue",
@@ -686,6 +691,7 @@
     },
     {
       "id": 3,
+      "userId": 1,
       "name": "Leg Day B",
       "schedule": [
         "wed",
@@ -722,6 +728,7 @@
   "history": [
     {
       "id": 1,
+      "userId": 1,
       "date": "2026-11-17",
       "routineId": 2,
       "routineName": "Pull Day A",
@@ -739,6 +746,7 @@
     },
     {
       "id": 2,
+      "userId": 1,
       "date": "2026-11-18",
       "routineId": 3,
       "routineName": "Leg Day B",
@@ -756,6 +764,7 @@
     },
     {
       "id": 3,
+      "userId": 1,
       "date": "2026-11-19",
       "routineId": 1,
       "routineName": "Push Day A",
@@ -773,6 +782,7 @@
     },
     {
       "id": 4,
+      "userId": 1,
       "date": "2026-11-20",
       "routineId": 2,
       "routineName": "Pull Day A",
@@ -790,6 +800,7 @@
     },
     {
       "id": 5,
+      "userId": 1,
       "date": "2026-11-21",
       "routineId": 3,
       "routineName": "Leg Day B",
@@ -807,6 +818,7 @@
     },
     {
       "id": 6,
+      "userId": 1,
       "date": "2026-11-23",
       "routineId": 1,
       "routineName": "Push Day A",
@@ -824,6 +836,7 @@
     },
     {
       "id": 7,
+      "userId": 1,
       "date": "2026-11-24",
       "routineId": 2,
       "routineName": "Pull Day A",
@@ -841,6 +854,7 @@
     },
     {
       "id": 8,
+      "userId": 1,
       "date": "2026-11-25",
       "routineId": 3,
       "routineName": "Leg Day B",
@@ -858,6 +872,7 @@
     },
     {
       "id": 9,
+      "userId": 1,
       "date": "2026-11-26",
       "routineId": 1,
       "routineName": "Push Day A",
@@ -875,6 +890,7 @@
     },
     {
       "id": 10,
+      "userId": 1,
       "date": "2026-11-27",
       "routineId": 2,
       "routineName": "Pull Day A",
@@ -892,6 +908,7 @@
     },
     {
       "id": 11,
+      "userId": 1,
       "date": "2026-11-28",
       "routineId": 3,
       "routineName": "Leg Day B",
@@ -909,6 +926,7 @@
     },
     {
       "id": 12,
+      "userId": 1,
       "date": "2026-11-30",
       "routineId": 1,
       "routineName": "Push Day A",
@@ -926,6 +944,7 @@
     },
     {
       "id": 13,
+      "userId": 1,
       "date": "2026-12-01",
       "routineId": 2,
       "routineName": "Pull Day A",
@@ -943,6 +962,7 @@
     },
     {
       "id": 14,
+      "userId": 1,
       "date": "2026-12-02",
       "routineId": 3,
       "routineName": "Leg Day B",
