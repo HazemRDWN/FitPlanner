@@ -3,7 +3,8 @@
 A fitness and workout planner: build routines, log workouts with a rest timer, and track your progress over time.
 SW 302 – User Interface Development, Zewail City · Fall 2026 · **Phase 3: Core React Components**
 
-**Live demo:** https://fitplanner-tawny.vercel.app
+**Live demo:** https://fitplanner-tawny.vercel.app  
+**Mock API:** https://fitplanner-0iwy.onrender.com (free plan: the first load after a while can take up to a minute)
 
 ## Team
 
@@ -67,7 +68,7 @@ FitPlanner/
 ├── backend/               mock data (db.json) for the Phase 4 mock API
 ├── docs/                  Phase 2 static prototype and design links
 ├── tests/                 manual test checklist
-└── deployment/            deployment notes (Vercel)
+└── deployment/            deployment notes (Vercel + Render)
 ```
 
 ## Documents
