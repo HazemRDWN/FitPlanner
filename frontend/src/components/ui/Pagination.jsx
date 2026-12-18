@@ -4,7 +4,7 @@ export default function Pagination({
   totalPages,
   onPageChange,
   totalItems,
-  pageSize,
+  pageSize
 
 }) {
 
@@ -36,7 +36,7 @@ export default function Pagination({
 
     const start = (currentPage - 1) * pageSize + 1;
     const end = Math.min(currentPage * pageSize, totalItems);
-    summary = `Showing ${start}–${end} of ${totalItems}`;
+    summary = `Showing ${start}-${end} of ${totalItems}`;
 
   }
 
