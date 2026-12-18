@@ -65,7 +65,7 @@ function validate(values) {
 
 }
 
-export default function ExerciseFormModal({ mode, exercise, onSave, onClose }) {
+export default function ExerciseFormModal({ mode, exercise, onSave, onClose, busy = false }) {
 
   const isEdit = mode === "edit";
 
@@ -108,12 +108,12 @@ export default function ExerciseFormModal({ mode, exercise, onSave, onClose }) {
       muscle: values.muscle,
       equipment: values.equipment,
       difficulty: values.difficulty,
-      kcalPerMin: Number(values.kcalPerMin), // back to a number for storage
+      kcalPerMin: Number(values.kcalPerMin),
       image: values.image.trim(),
       video: exercise?.video ?? "",
       steps: linesToArray(values.steps),
       safetyTips: linesToArray(values.safetyTips),
-      // Keep the existing targets unless the muscle changed
+
       targets:
         exercise && exercise.muscle === values.muscle
           ? exercise.targets
@@ -210,10 +210,10 @@ export default function ExerciseFormModal({ mode, exercise, onSave, onClose }) {
         </Field>
 
         <div className="flex flex-row justify-end gap-3">
-          <Button type="button" variant="secondary" onClick={onClose}>
+          <Button type="button" variant="secondary" onClick={onClose} disabled={busy}>
             Cancel
           </Button>
-          <Button type="submit">{isEdit ? "Save changes" : "Add exercise"}</Button>
+          <Button type="submit" disabled={busy}>{busy ? "Saving..." : isEdit ? "Save changes" : "Add exercise"}</Button>
         </div>
 
       </form>

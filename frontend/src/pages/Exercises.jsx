@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAppData } from "../context/AppDataContext";
 import useDebounce from "../hooks/useDebounce";
@@ -53,7 +53,7 @@ function uniqueValues(exercises, field) {
 
 export default function Exercises() {
 
-  const { exercises, routines, addExercise, updateExercise, deleteExercise, addToRoutine } =
+  const { exercises, routines, loading, errors, reload, addExercise, updateExercise, deleteExercise, addToRoutine } =
     useAppData();
 
   const [search, setSearch] = useState("");
@@ -64,6 +64,7 @@ export default function Exercises() {
   const [currentPage, setCurrentPage] = useState(1);
 
   const [modal, setModal] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   const debouncedSearch = useDebounce(search, 300);
 
@@ -73,12 +74,12 @@ export default function Exercises() {
 
   const query = debouncedSearch.trim().toLowerCase();
 
-  const filtered = exercises
+  const filtered = useMemo(() => [...exercises]
     .filter((exercise) => query === "" || exercise.name.toLowerCase().includes(query))
     .filter((exercise) => muscle === "all" || exercise.muscle === muscle)
     .filter((exercise) => equipment === "all" || exercise.equipment === equipment)
     .filter((exercise) => difficulty === "all" || exercise.difficulty === difficulty)
-    .sort((a, b) => compareExercises(a, b, sort));
+    .sort((a, b) => compareExercises(a, b, sort)), [exercises, query, muscle, equipment, difficulty, sort]);
 
   const totalPages = Math.max(Math.ceil(filtered.length / PAGE_SIZE), 1);
 
@@ -93,23 +94,40 @@ export default function Exercises() {
       : false;
   }
 
-  function handleQuickAdd(exercise) {
+  const handleQuickAdd = useCallback(async (exercise) => {
     if (!activeRoutine || isInRoutine(exercise)) return;
-    addToRoutine(activeRoutine.id, { exerciseId: exercise.id, ...DEFAULT_SET });
-  }
-
-  function handleSave(data) {
-    if (modal.mode === "edit") {
-      updateExercise(modal.exercise.id, data);
-    } else {
-      addExercise(data);
+    try {
+      await addToRoutine(activeRoutine.id, { exerciseId: exercise.id, ...DEFAULT_SET });
+    } catch (error) {
+      window.alert(error.message);
     }
-    setModal(null);
+  }, [activeRoutine, routines, addToRoutine]);
+
+  async function handleSave(data) {
+    setBusy(true);
+    try {
+      if (modal.mode === "edit") {
+        await updateExercise(modal.exercise.id, data);
+      } else {
+        await addExercise(data);
+      }
+      setModal(null);
+    } catch (error) {
+      window.alert(error.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
-  function handleDelete(exercise) {
-    if (window.confirm(`Delete "${exercise.name}"? It will also be removed from your routines.`)) {
-      deleteExercise(exercise.id);
+  async function handleDelete(exercise) {
+    if (!window.confirm(`Delete "${exercise.name}"? It will also be removed from your routines.`)) return;
+    setBusy(true);
+    try {
+      await deleteExercise(exercise.id);
+    } catch (error) {
+      window.alert(error.message);
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -242,10 +260,27 @@ export default function Exercises() {
 
       </div>
 
-      {pageItems.length === 0 ? (
-        <p className="mt-10 text-center text-muted">
-          No exercises match your filters.
-        </p>
+      {loading.exercises ? (
+        <div className="mt-5 grid grid-cols-1 gap-3 lg:grid-cols-3 lg:gap-5" aria-label="Loading exercises">
+          {Array.from({ length: 6 }, (_, index) => (
+            <div key={index} className="h-32 animate-pulse rounded-control bg-surface-2 lg:h-64" />
+          ))}
+        </div>
+      ) : errors.exercises ? (
+        <div role="alert" className="mt-5 flex flex-col items-center gap-3 rounded-card border border-error bg-surface-1 p-8 text-center">
+          <p className="font-semibold text-error">{errors.exercises}</p>
+          <button type="button" onClick={() => reload("exercises")} className="min-h-11 rounded-control border-2 border-accent px-5 text-sm font-semibold">
+            Retry
+          </button>
+        </div>
+      ) : pageItems.length === 0 ? (
+        <div className="mt-5 flex flex-col items-center gap-2 rounded-card border border-line bg-surface-1 p-10 text-center">
+          <h2 className="font-display text-xl font-bold">No exercises found</h2>
+          <p className="text-sm text-muted">Try clearing your search or filters.</p>
+          <button type="button" onClick={resetFilters} className="mt-2 min-h-11 rounded-control border-2 border-accent px-5 text-sm font-semibold">
+            Reset filters
+          </button>
+        </div>
       ) : (
         <div className="mt-5 flex flex-col gap-3 lg:grid lg:grid-cols-3 lg:gap-5">
           {pageItems.map((exercise) => (
@@ -279,6 +314,7 @@ export default function Exercises() {
           exercise={modal.exercise}
           onSave={handleSave}
           onClose={() => setModal(null)}
+          busy={busy}
         />
       )}
     </div>

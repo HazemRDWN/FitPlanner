@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAppData } from "../context/AppDataContext";
 import { useAuth } from "../context/AuthContext";
-import { getStreak } from "../utils/stats"; // Amgad's util, shared with the mobile menu
+import { getStreak } from "../utils/stats";
 import StatCard from "../components/ui/StatCard";
 import BarChart from "../components/charts/BarChart";
 import DonutChart from "../components/charts/DonutChart";
@@ -102,7 +102,7 @@ function getUpNext(routines, today) {
 
 export default function Dashboard() {
 
-  const { exercises, routines, history } = useAppData();
+  const { exercises, routines, history, loading, errors, reload } = useAppData();
   const { user } = useAuth();
 
   const [metric, setMetric] = useState("kcal");
@@ -179,6 +179,22 @@ export default function Dashboard() {
 
       </div>
 
+      {loading.history ? (
+        <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-12" aria-label="Loading dashboard">
+          <div className="h-28 animate-pulse rounded-control bg-surface-2 lg:col-span-4" />
+          <div className="h-28 animate-pulse rounded-control bg-surface-2 lg:col-span-4" />
+          <div className="col-span-2 h-28 animate-pulse rounded-control bg-surface-2 lg:col-span-4" />
+          <div className="col-span-2 h-64 animate-pulse rounded-control bg-surface-2 lg:col-span-7" />
+          <div className="col-span-2 h-64 animate-pulse rounded-control bg-surface-2 lg:col-span-5" />
+        </div>
+      ) : errors.history ? (
+        <div role="alert" className="mt-5 flex flex-col items-center gap-3 rounded-card border border-error bg-surface-1 p-8 text-center">
+          <p className="font-semibold text-error">{errors.history}</p>
+          <button type="button" onClick={() => reload("history")} className="min-h-11 rounded-control border-2 border-accent px-5 text-sm font-semibold">
+            Retry
+          </button>
+        </div>
+      ) : (
       <div className="mt-5 grid grid-cols-2 gap-3 gap-y-5 lg:grid-cols-12 lg:gap-5">
 
         <StatCard
@@ -343,6 +359,7 @@ export default function Dashboard() {
         </div>
 
       </div>
+      )}
       
     </div>
   );

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
@@ -8,6 +8,7 @@ import useLocalStorage from "../hooks/useLocalStorage";
 import Button from "../components/ui/Button";
 import TextField from "../components/ui/TextField";
 import SelectField from "../components/ui/SelectField";
+import { request } from "../services/api";
 
 const DEFAULT_PROFILE = {
 
@@ -88,6 +89,14 @@ export default function Settings() {
   const [values, setValues] = useState(() => toDraft(user?.name ?? "", profile));
   const [errors, setErrors] = useState({});
   const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = window.setTimeout(() => setToast(null), 4000);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   const initials = (user?.name ?? "?").split(" ").map((word) => word[0]).slice(0, 2).join("").toUpperCase();
 
@@ -97,10 +106,11 @@ export default function Settings() {
     setValues((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: undefined }));
     setSaved(false);
+    setToast(null);
 
   }
 
-  function handleSave(event) {
+  async function handleSave(event) {
 
     event.preventDefault();
 
@@ -108,17 +118,45 @@ export default function Settings() {
     setErrors(foundErrors);
     if (Object.keys(foundErrors).length > 0) return;
 
-    setProfile((prev) => ({
+    setSaving(true);
+    setToast(null);
 
-      ...prev,
-      height: Number(values.height),
-      weight: Number(values.weight),
-      weeklyTarget: Number(values.weeklyTarget),
-      goal: values.goal
+    try {
+      const normalizedEmail = encodeURIComponent(user.email.toLowerCase());
+      const matches = await request(`/users?email=${normalizedEmail}`);
+      if (matches.length === 0) {
+        throw new Error("We couldn't find your profile on the server.");
+      }
 
-    }));
-    updateUser?.({ name: values.name.trim() });
-    setSaved(true);
+      await request(`/users/${matches[0].id}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          name: values.name.trim(),
+          height: Number(values.height),
+          weight: Number(values.weight),
+          weeklyTarget: Number(values.weeklyTarget),
+          goal: values.goal,
+        }),
+      });
+
+      setProfile((prev) => ({
+        ...prev,
+        height: Number(values.height),
+        weight: Number(values.weight),
+        weeklyTarget: Number(values.weeklyTarget),
+        goal: values.goal,
+      }));
+      updateUser?.({ name: values.name.trim() });
+      setSaved(true);
+      setToast({ type: "success", message: "Profile saved." });
+    } catch (error) {
+      setToast({
+        type: "error",
+        message: error.message || "Couldn't save your profile.",
+      });
+    } finally {
+      setSaving(false);
+    }
 
   }
 
@@ -127,6 +165,7 @@ export default function Settings() {
     setValues(toDraft(user?.name ?? "", profile));
     setErrors({});
     setSaved(false);
+    setToast(null);
     
   }
 
@@ -209,7 +248,7 @@ export default function Settings() {
 
               {saved && <p role="status" className="mr-auto text-sm text-success">Changes saved.</p>}
               <Button type="button" variant="secondary" onClick={handleDiscard}>Discard</Button>
-              <Button type="submit">Save changes</Button>
+              <Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save changes"}</Button>
 
             </div>
 
@@ -280,6 +319,20 @@ export default function Settings() {
 
           </div>
         </div>
+        {toast && (
+          <button
+            type="button"
+            role="status"
+            onClick={() => setToast(null)}
+            className={`fixed bottom-4 right-4 z-[100] max-w-sm rounded-control border p-4 text-left text-sm font-semibold shadow-glow ${
+              toast.type === "success"
+                ? "border-success bg-surface-1 text-success"
+                : "border-error bg-surface-1 text-error"
+            }`}
+          >
+            {toast.message}
+          </button>
+        )}
       </div>
     </div>
   );
