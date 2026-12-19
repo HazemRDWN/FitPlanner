@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useState, Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import MobileDrawer from './MobileDrawer'
 import MobileHeader from './MobileHeader'
+import PageLoader from "../ui/PageLoader";
 
 export default function AppLayout() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -14,7 +15,9 @@ export default function AppLayout() {
         <MobileDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
           
         <main className="min-w-0 flex-1 px-5 pb-10 lg:px-10 lg:py-8">
-          <Outlet />
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </>
