@@ -13,6 +13,7 @@ export default function AddToRoutineModal({ exercise, open, onClose }) {
   const [reps, setReps] = useState('8')
   const [errors, setErrors] = useState({})
   const [saved, setSaved] = useState('')
+  const [saving, setSaving] = useState(false)
 
   function validate() {
     const next = {}
@@ -22,20 +23,23 @@ export default function AddToRoutineModal({ exercise, open, onClose }) {
     return next
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     const next = validate()
     setErrors(next)
     if (Object.keys(next).length > 0) return
 
-    addToRoutine(Number(routineId), {
-      exerciseId: exercise.id,
-      sets: Number(sets),
-      reps: Number(reps),
-      rest: 90,
-    })
-    const name = routines.find((r) => r.id === Number(routineId)).name
-    setSaved(`Added to ${name}.`)
+    setSaving(true)
+    try {
+      await addToRoutine(Number(routineId), { exerciseId: exercise.id, sets: Number(sets), reps: Number(reps), rest: 90 })
+      const name = routines.find((r) => r.id === Number(routineId)).name
+      setSaved(`Added to ${name}.`)
+    } catch (error) {
+      setErrors({ form: error.message })
+    } finally {
+      setSaving(false)
+    }
+    
   }
 
   function handleClose() {
@@ -51,7 +55,13 @@ export default function AddToRoutineModal({ exercise, open, onClose }) {
           <p role="status" className="text-success">{saved}</p>
           <Button onClick={handleClose}>Done</Button>
         </div>
-      ) : (
+      ) : routines.length === 0 ?(
+          <div className='flex flex-col justify-center items-center gap-4'>
+            <p className='text-muted'>You don't have any routines yet.</p>
+            <Button to="/routines/new">Build a routine</Button>
+          </div>
+        ) : ( 
+
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
           <p className="text-muted">{exercise.name}</p>
 
@@ -65,9 +75,10 @@ export default function AddToRoutineModal({ exercise, open, onClose }) {
             <TextField label="Sets" type="number" min="1" max="10" value={sets} error={errors.sets} onChange={(e) => setSets(e.target.value)}/>
             <TextField label="Reps" type="number" min="1" max="50" value={reps} error={errors.reps} onChange={(e) => setReps(e.target.value)}/>
           </div>
+          {errors.form && <p role="alert" className="text-error">{errors.form}</p>}
           <div className="grid grid-cols-2 gap-3">
             <Button variant="secondary" onClick={handleClose}>Cancel</Button>
-            <Button type="submit">Add</Button>
+            <Button type="submit" disabled={saving}>{saving ? 'Adding…' : 'Add'}</Button>
           </div>
         </form>
       )}

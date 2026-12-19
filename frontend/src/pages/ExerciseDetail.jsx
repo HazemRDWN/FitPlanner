@@ -6,11 +6,41 @@ import AddToRoutineModal from '../components/AddToRoutineModal'
 
 export default function ExerciseDetail() {
   const { id } = useParams()
-  const { exercises, routines, history } = useAppData()
+  const { exercises, routines, history, loading, errors, reload } = useAppData()
   const exercise = exercises.find((entry) => String(entry.id) === id)
   const [favorites, setFavorites] = useLocalStorage('fitplanner:favorites', [])
   const [showModal, setShowModal] = useState(false)
   const plan = routines.flatMap((r) => r.items).find((item) => item.exerciseId === exercise?.id)
+
+  if (loading.exercises) return (
+    <section aria-busy="true" aria-label="Loading exercise" className="flex flex-col gap-6 py-6 mx-auto w-full max-w-[1200px]">
+      <div className="h-4 w-32 animate-pulse rounded-chip bg-surface-2" />
+      <div className="h-10 w-2/3 animate-pulse rounded-control bg-surface-2 lg:w-1/3" />
+
+      <div className="flex flex-col gap-6 lg:flex-row">
+        <div className="aspect-video w-full animate-pulse rounded-control bg-surface-2 lg:max-w-[660px]" />
+
+        <div className="grid flex-1 grid-cols-3 gap-3 lg:grid-cols-1">
+          {[1, 2, 3].map((n) => (
+            <div key={n} className="h-20 animate-pulse rounded-control bg-surface-2" />
+          ))}
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        {[1, 2, 3, 4].map((n) => (
+          <div key={n} className="h-5 animate-pulse rounded-chip bg-surface-2" style={{ width: `${90 - n * 12}%` }} />
+        ))}
+      </div>
+    </section>
+  )
+
+  if (errors.exercises) return (
+    <div role="alert" className="mt-5 flex flex-col items-center gap-3 rounded-card border border-error bg-surface-1 p-8 text-center">
+      <p className="font-semibold text-error">{errors.exercises}</p>
+      <button type="button" onClick={() => reload('exercises')} className="min-h-11 rounded-control border-2 border-accent px-5 text-sm font-semibold">Retry</button>
+    </div>
+  )
   
   if(!exercise){
     return(
