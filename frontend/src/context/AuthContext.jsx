@@ -1,45 +1,52 @@
 import { createContext, useContext } from "react";
 import useLocalStorage from "../hooks/useLocalStorage";
+import { request } from "../services/api";
 
 const AuthContext = createContext(null);
 
-export function AuthProvider({ children }) {
-	// Phase 3 uses demo accounts stored in this browser, with no server authentication.
-	const [accounts, setAccounts] = useLocalStorage("fitplanner:accounts", []);
-	const [email, setEmail] = useLocalStorage("fitplanner:session", null);
-	const account = accounts.find((entry) => entry.email === email);
-	const user = account ? { name: account.name, email: account.email } : null;
+async function findUser(email) {
+	const [account] = await request(`/users?email=${encodeURIComponent(email)}`);
+	return account;
+}
 
-	function login(email, password) {
-		const normalizedEmail = email.trim().toLowerCase();
-		const match = accounts.find(
-			(entry) => entry.email === normalizedEmail && entry.password === password,
-		);
-		if (!match) return false;
-		setEmail(match.email);
+export function AuthProvider({ children }) {
+	const [session, setSession] = useLocalStorage("fitplanner:session", null);
+	// Older browser-only sessions contained just an email address.
+	const user = session?.id != null ? session : null;
+
+	function startSession({ id, name, email }) {
+		setSession({ id, name, email });
+	}
+
+	async function login(email, password) {
+		const account = await findUser(email.trim().toLowerCase());
+		if (!account || account.password !== password) return false;
+		startSession(account);
 		return true;
 	}
 
-	function register({ name, email, password }) {
+	async function register({ name, email, password }) {
 		const normalizedEmail = email.trim().toLowerCase();
-		if (accounts.some((entry) => entry.email === normalizedEmail)) return false;
-		setAccounts((previous) => [
-			...previous,
-			{ name: name.trim(), email: normalizedEmail, password },
-		]);
-		setEmail(normalizedEmail);
+		if (await findUser(normalizedEmail)) return false;
+		const account = await request("/users", {
+			method: "POST",
+			body: JSON.stringify({
+				name: name.trim(),
+				email: normalizedEmail,
+				password,
+			}),
+		});
+		startSession(account);
 		return true;
 	}
 
 	function logout() {
-		setEmail(null);
+		setSession(null);
 	}
 
-	function updateUser(changes) {
-		setAccounts((previous) =>
-			previous.map((entry) =>
-			entry.email === email ? { ...entry, ...changes } : entry
-			)
+	function updateUser({ name }) {
+		setSession((current) =>
+			current?.id === user.id ? { ...current, name } : current,
 		);
 	}
 

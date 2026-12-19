@@ -122,13 +122,7 @@ export default function Settings() {
     setToast(null);
 
     try {
-      const normalizedEmail = encodeURIComponent(user.email.toLowerCase());
-      const matches = await request(`/users?email=${normalizedEmail}`);
-      if (matches.length === 0) {
-        throw new Error("We couldn't find your profile on the server.");
-      }
-
-      await request(`/users/${matches[0].id}`, {
+      const updated = await request(`/users/${user.id}`, {
         method: "PATCH",
         body: JSON.stringify({
           name: values.name.trim(),
@@ -146,7 +140,7 @@ export default function Settings() {
         weeklyTarget: Number(values.weeklyTarget),
         goal: values.goal,
       }));
-      updateUser?.({ name: values.name.trim() });
+      updateUser({ name: updated.name });
       setSaved(true);
       setToast({ type: "success", message: "Profile saved." });
     } catch (error) {
@@ -184,13 +178,15 @@ export default function Settings() {
 
   function handleClearData() {
 
-    if (!window.confirm("Clear all local data? This removes your account, routines and history from this browser.")) {
+    if (!window.confirm("Clear local preferences and sign out? Your account, routines and history will stay on the server.")) {
 
       return;
 
     }
 
-    Object.keys(localStorage).filter((key) => key.startsWith("fitplanner:")).forEach((key) => localStorage.removeItem(key));
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith("fitplanner:")) localStorage.removeItem(key);
+    }
 
     window.location.assign("/");
 
@@ -303,7 +299,7 @@ export default function Settings() {
             {/* Data & account */}
             <div className="flex flex-col gap-3 rounded-control bg-surface-1 p-4 lg:p-5">
               <h2 className="font-display text-[16px] font-bold">Data &amp; account</h2>
-              <p className="font-mono text-muted text-[12px] leading-[1.4]">Routines and history are stored in this browser.</p>
+              <p className="font-mono text-muted text-[12px] leading-[1.4]">Routines and history are saved to your account.</p>
 
               <div className="flex flex-row flex-wrap gap-2">
                 <Button type="button" variant="secondary" onClick={handleLogout}>Log out</Button>
@@ -322,7 +318,6 @@ export default function Settings() {
         {toast && (
           <button
             type="button"
-            role="status"
             onClick={() => setToast(null)}
             className={`fixed bottom-4 right-4 z-[100] max-w-sm rounded-control border p-4 text-left text-sm font-semibold shadow-glow ${
               toast.type === "success"
@@ -330,7 +325,7 @@ export default function Settings() {
                 : "border-error bg-surface-1 text-error"
             }`}
           >
-            {toast.message}
+            <span role="status">{toast.message}</span>
           </button>
         )}
       </div>

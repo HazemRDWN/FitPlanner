@@ -19,6 +19,7 @@ export default function AuthForm({ isRegister = false }) {
 		terms: false,
 	});
 	const [errors, setErrors] = useState({});
+	const [submitting, setSubmitting] = useState(false);
 	const title = isRegister ? "Sign Up" : "Sign In";
 
 	if (user) return <Navigate to="/dashboard" replace />;
@@ -31,8 +32,9 @@ export default function AuthForm({ isRegister = false }) {
 		}));
 	}
 
-	function submit(event) {
+	async function submit(event) {
 		event.preventDefault();
+		if (submitting) return;
 		const next = {};
 		if (!values.email.trim()) next.email = "Enter your email address.";
 		else if (!emailPattern.test(values.email.trim()))
@@ -49,15 +51,23 @@ export default function AuthForm({ isRegister = false }) {
 			if (!values.terms) next.terms = "Accept the terms to create an account.";
 		}
 
-		if (Object.keys(next).length === 0) {
-			if (isRegister) {
-				if (!register(values))
-					next.email = "An account already uses this email on this device.";
-			} else if (!login(values.email, values.password)) {
-				next.credentials = "That email and password do not match an account.";
-			}
-		}
 		setErrors(next);
+		if (Object.keys(next).length) return;
+		setSubmitting(true);
+		try {
+			if (isRegister) {
+				if (!(await register(values)))
+					setErrors({ email: "An account already uses this email." });
+			} else if (!(await login(values.email, values.password))) {
+				setErrors({
+					credentials: "That email and password do not match an account.",
+				});
+			}
+		} catch (error) {
+			setErrors({ credentials: error.message });
+		} finally {
+			setSubmitting(false);
+		}
 	}
 
 	return (
@@ -163,8 +173,7 @@ export default function AuthForm({ isRegister = false }) {
 									error={errors.terms}
 								/>
 								<p className="text-sm text-muted">
-									This demo stores your account in this browser. Use a demo
-									password.
+									This demo stores passwords in plain text. Use a demo password.
 								</p>
 							</>
 						)}
@@ -175,9 +184,10 @@ export default function AuthForm({ isRegister = false }) {
 						)}
 						<Button
 							type="submit"
+							disabled={submitting}
 							className="min-h-14 w-full font-display text-xl"
 						>
-							{title}
+							{submitting ? "Please wait…" : title}
 						</Button>
 					</form>
 					<p className="mt-5 text-center text-muted">
