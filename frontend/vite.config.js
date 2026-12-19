@@ -16,6 +16,7 @@ export default defineConfig({
     alias: {
       react: `${modules}/react`,
       '@testing-library': `${modules}/@testing-library`,
+      'react-router-dom': `${modules}/react-router-dom`,
     },
   },
 })
