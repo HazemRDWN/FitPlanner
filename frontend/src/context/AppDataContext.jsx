@@ -24,10 +24,14 @@ const noErrors = { exercises: null, routines: null, history: null };
 export function AppDataProvider({ children }) {
 
   const { user } = useAuth();
-  const userId = user?.id;
+  // Late responses from a previous session must not update the next account.
+  return <SessionData key={user?.id ?? "guest"} userId={user?.id}>{children}</SessionData>;
+}
+
+function SessionData({ userId, children }) {
 
   const [data, setData] = useState(emptyData);
-  const [loading, setLoading] = useState(allLoading);
+  const [loading, setLoading] = useState(userId == null ? notLoading : allLoading);
   const [errors, setErrors] = useState(noErrors);
 
   const { exercises, routines, history } = data;
@@ -58,17 +62,10 @@ export function AppDataProvider({ children }) {
 
   useEffect(() => {
 
-    if (!userId) {
-
-      setData(emptyData);
-      setLoading(notLoading);
-      setErrors(noErrors);
-      return undefined;
-
-    }
+    if (userId == null) return;
 
     let cancelled = false;
-    COLLECTIONS.forEach((name) => load(name, () => cancelled));
+    for (const name of COLLECTIONS) load(name, () => cancelled);
 
     return () => {
 

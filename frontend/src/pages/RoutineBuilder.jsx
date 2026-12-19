@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import RoutineData from "../components/RoutineData";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import Chip from "../components/ui/Chip";
@@ -7,6 +8,7 @@ import Modal from "../components/ui/Modal";
 import SelectField from "../components/ui/SelectField";
 import TextField from "../components/ui/TextField";
 import { useAppData } from "../context/AppDataContext";
+import { useAuth } from "../context/AuthContext";
 import useLocalStorage from "../hooks/useLocalStorage";
 
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -27,6 +29,15 @@ const fields = [
 
 export default function RoutineBuilder() {
 	const { id } = useParams();
+	return (
+		<RoutineData needsRoutine={Boolean(id)}>
+			<BuilderContent id={id} />
+		</RoutineData>
+	);
+}
+
+function BuilderContent({ id }) {
+	const { user } = useAuth();
 	const { exercises, routines, saveRoutine } = useAppData();
 	const routine = routines.find((entry) => String(entry.id) === id);
 
@@ -41,7 +52,8 @@ export default function RoutineBuilder() {
 
 	return (
 		<RoutineForm
-			key={id ?? "new"}
+			key={`${user.id}:${id ?? "new"}`}
+			userId={user.id}
 			routine={routine}
 			exercises={exercises}
 			saveRoutine={saveRoutine}
@@ -49,10 +61,12 @@ export default function RoutineBuilder() {
 	);
 }
 
-function RoutineForm({ routine, exercises, saveRoutine }) {
+function RoutineForm({ userId, routine, exercises, saveRoutine }) {
 	const navigate = useNavigate();
 	const descriptionId = useId();
-	const draftKey = `fitplanner:routine-draft:${routine?.id ?? "new"}`;
+	const draftKey = `fitplanner:routine-draft:${userId}:${routine?.id ?? "new"}`;
+	const [saving, setSaving] = useState(false);
+	const [saveError, setSaveError] = useState("");
 	const [draft, setDraft] = useLocalStorage(draftKey, null);
 	const [initial] = useState(() => ({
 		name: routine?.name ?? "",
@@ -138,8 +152,10 @@ function RoutineForm({ routine, exercises, saveRoutine }) {
 		});
 	}
 
-	function submit(event) {
+	async function submit(event) {
 		event.preventDefault();
+		if (saving) return;
+		setSaveError("");
 		setSubmitted(true);
 		if (
 			nameError ||
@@ -148,21 +164,28 @@ function RoutineForm({ routine, exercises, saveRoutine }) {
 		)
 			return;
 
-		saveRoutine({
-			...routine,
-			name: name.trim(),
-			description: description.trim(),
-			focus,
-			schedule: days
-				.map((day) => day.toLowerCase())
-				.filter((day) => schedule.includes(day)),
-			items: items.map(({ exerciseId, sets, reps, rest }) => ({
-				exerciseId,
-				sets: Number(sets),
-				reps: Number(reps),
-				rest: Number(rest),
-			})),
-		});
+		setSaving(true);
+		try {
+			await saveRoutine({
+				...routine,
+				name: name.trim(),
+				description: description.trim(),
+				focus,
+				schedule: days
+					.map((day) => day.toLowerCase())
+					.filter((day) => schedule.includes(day)),
+				items: items.map(({ exerciseId, sets, reps, rest }) => ({
+					exerciseId,
+					sets: Number(sets),
+					reps: Number(reps),
+					rest: Number(rest),
+				})),
+			});
+		} catch (error) {
+			setSaveError(error.message);
+			setSaving(false);
+			return;
+		}
 		// Clear synchronously because navigating unmounts the form.
 		try {
 			localStorage.removeItem(draftKey);
@@ -177,7 +200,7 @@ function RoutineForm({ routine, exercises, saveRoutine }) {
 			<header className="flex flex-wrap items-end justify-between gap-2">
 				<div>
 					<p className="mb-1 text-sm text-muted">
-						<Link to="/routines/new" className="text-accent-soft underline">
+						<Link to="/routines" className="text-accent-soft underline">
 							Routines
 						</Link>
 						<span className="mx-2">/</span>
@@ -197,6 +220,8 @@ function RoutineForm({ routine, exercises, saveRoutine }) {
 			<form
 				noValidate
 				onSubmit={submit}
+				inert={saving}
+				aria-busy={saving}
 				className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
 			>
 				<Card className="border-transparent">
@@ -403,8 +428,15 @@ function RoutineForm({ routine, exercises, saveRoutine }) {
 							<Button to="/dashboard" variant="secondary">
 								Cancel
 							</Button>
-							<Button type="submit">Save routine</Button>
+							<Button type="submit" disabled={saving}>
+								{saving ? "Saving…" : "Save routine"}
+							</Button>
 						</div>
+						{saveError && (
+							<p role="alert" className="w-full text-error">
+								{saveError}
+							</p>
+						)}
 					</Card>
 				</section>
 			</form>

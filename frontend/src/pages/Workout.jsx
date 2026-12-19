@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import RoutineData from "../components/RoutineData";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import Checkbox from "../components/ui/Checkbox";
@@ -8,6 +9,14 @@ import TextField from "../components/ui/TextField";
 import { useAppData } from "../context/AppDataContext";
 
 export default function Workout() {
+	return (
+		<RoutineData>
+			<WorkoutContent />
+		</RoutineData>
+	);
+}
+
+function WorkoutContent() {
 	const { routineId } = useParams();
 	const { routines, exercises, addHistory } = useAppData();
 	const routine = routines.find((entry) => String(entry.id) === routineId);
@@ -57,6 +66,7 @@ function WorkoutSession({ routine, exercises, addHistory }) {
 	const [restEndsAt, setRestEndsAt] = useState(null);
 	const [clock, setClock] = useState(startedAt);
 	const [finishError, setFinishError] = useState("");
+	const [saving, setSaving] = useState(false);
 
 	const totalSets = groups.reduce(
 		(total, group) => total + group.sets.length,
@@ -99,7 +109,8 @@ function WorkoutSession({ routine, exercises, addHistory }) {
 		setRestEndsAt(nextEnd > now ? nextEnd : null);
 	}
 
-	function finish() {
+	async function finish() {
+		if (saving) return;
 		if (!completedSets) {
 			setFinishError("Mark at least one set complete before finishing.");
 			return;
@@ -138,18 +149,25 @@ function WorkoutSession({ routine, exercises, addHistory }) {
 			month: "2-digit",
 			day: "2-digit",
 		}).format(now);
-		addHistory({
-			id: crypto.randomUUID(),
-			date,
-			routineId: routine.id,
-			routineName: routine.name,
-			minutes,
-			sets: completedSets,
-			volumeKg: Math.round(volumeKg * 100) / 100,
-			kcal: minutes * 5, // Demo estimate for moderate activity.
-			muscles,
-			bests,
-		});
+		setFinishError("");
+		setSaving(true);
+		try {
+			await addHistory({
+				date,
+				routineId: routine.id,
+				routineName: routine.name,
+				minutes,
+				sets: completedSets,
+				volumeKg: Math.round(volumeKg * 100) / 100,
+				kcal: minutes * 5, // Demo estimate for moderate activity.
+				muscles,
+				bests,
+			});
+		} catch (error) {
+			setFinishError(error.message);
+			setSaving(false);
+			return;
+		}
 		navigate("/dashboard", { replace: true });
 	}
 
@@ -162,7 +180,9 @@ function WorkoutSession({ routine, exercises, addHistory }) {
 						{routine.name}
 					</h1>
 				</div>
-				<Button onClick={finish}>Finish workout</Button>
+				<Button onClick={finish} disabled={saving}>
+					{saving ? "Saving…" : "Finish workout"}
+				</Button>
 			</header>
 			{finishError && (
 				<p role="alert" className="text-error">
@@ -213,7 +233,7 @@ function WorkoutSession({ routine, exercises, addHistory }) {
 						</Button>
 					</div>
 				</Card>
-				<div className="space-y-4 lg:col-start-1 lg:row-start-1">
+				<div inert={saving} className="space-y-4 lg:col-start-1 lg:row-start-1">
 					{groups.map(({ id, exercise, sets }, index) => (
 						<Card key={id} as="section" aria-labelledby={id}>
 							<Chip>

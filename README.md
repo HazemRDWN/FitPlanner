@@ -1,7 +1,7 @@
 # FitPlanner
 
 A fitness and workout planner: build routines, log workouts with a rest timer, and track your progress over time.
-SW 302 – User Interface Development, Zewail City · Fall 2026 · **Phase 3: Core React Components**
+SW 302 – User Interface Development, Zewail City · Fall 2026 · **Phase 4: REST API integration**
 
 **Live demo:** https://fitplanner-tawny.vercel.app  
 **Mock API:** https://fitplanner-0iwy.onrender.com (free plan: the first load after a while can take up to a minute)
@@ -20,6 +20,16 @@ React 19 · Vite · React Router 7 · Tailwind CSS 4 (installed locally, no CDN)
 
 ## Run it locally
 
+Start the API in one terminal:
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+In a second terminal, copy `frontend/.env.example` to `frontend/.env` before starting Vite:
+
 ```bash
 cd frontend
 npm install
@@ -27,7 +37,14 @@ npm run dev      # starts the app at http://localhost:5173
 npm run build    # production build into frontend/dist
 ```
 
-Register any account to get in. Accounts and data are stored in this browser only (localStorage).
+Register a test account or sign in with `demo@fitplanner.app` / `Demo1234`. Old browser-only accounts need to register again. See the [mock API](backend/README.md) for seed data and reset instructions.
+
+### Integration notes
+
+- `useAuth().user` is `null` when signed out or `{ id, name, email }` from `/users`. `login` and `register` return promises; `false` means invalid credentials or a duplicate email. Display `error.message` on rejection.
+- Use `useAppData()` for shared exercises and user-specific routines and history. Check `loading` and `errors` by collection and call `reload(name)` to retry. Await `saveRoutine(routine)` and `addHistory(entry)` before navigating. The provider attaches `userId`; omit `id` for new routines and keep it for edits.
+- Workout history includes `bests`, a map of exercise IDs to maximum completed weight in kg. Older entries may omit it. Exercise Detail reads this field for personal records.
+- For new API calls use `request()` from `frontend/src/services/api.js` and JSON-stringify request bodies. Network errors have no `status`.
 
 ## Implemented features
 
@@ -40,7 +57,7 @@ Register any account to get in. Accounts and data are stored in this browser onl
 - **Live workout:** set completion checkboxes, weights and reps, a rest timer, and personal bests saved when you finish.
 - **History:** filter by date range and routine, live totals, sortable date column, pagination, and export to CSV or JSON.
 - **Reactive dashboard:** summary cards, a weekly bar chart and a muscle-group doughnut that update when a workout is logged.
-- **Persistence:** accounts, routines, history, custom exercises, favourites and the theme survive a refresh (localStorage).
+- **Persistence:** the API stores accounts, routines, history and exercises. Browser storage holds the session, account-specific routine drafts, favourites and preferences.
 - **Responsive and accessible:** desktop and mobile layouts, dark and light themes, labelled controls, visible focus rings, ARIA where needed.
 
 ## Project structure
