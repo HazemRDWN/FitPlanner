@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useAppData } from '../context/AppDataContext'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
@@ -9,11 +10,20 @@ function estimateMinutes(items) {
 }
 
 export default function Routines(){
-    const { routines, deleteRoutine } = useAppData()
+    const { routines, deleteRoutine, loading, errors, reload } = useAppData()
+    const [deletingId, setDeletingId] = useState(null)
+    const [deleteError, setDeleteError] = useState('')
 
-    function handleDelete(routine) {
-        if (window.confirm(`Delete "${routine.name}"? This can't be undone.`)) {
-        deleteRoutine(routine.id)
+    async function handleDelete(routine) {
+        if (!window.confirm(`Delete "${routine.name}"? This can't be undone.`)) return
+        setDeleteError('')
+        setDeletingId(routine.id)
+        try {
+            await deleteRoutine(routine.id)
+        } catch (error) {
+            setDeleteError(`Couldn't delete "${routine.name}". ${error.message}`)
+        } finally {
+            setDeletingId(null)
         }
     }
 
@@ -27,7 +37,37 @@ export default function Routines(){
                 <Button to="/routines/new" className="min-h-12">+ New routine</Button>
             </div>
 
-            {routines.length === 0 ? (
+            {deleteError && (
+                <p role="alert" className="rounded-control border border-error bg-surface-1 p-4 font-semibold text-error">{deleteError}</p>
+            )}
+
+            {loading.routines ? (
+                <ul aria-busy="true" aria-label="Loading routines" className="grid gap-4 lg:grid-cols-2">
+                    {[1, 2].map((n) => (
+                        <li key={n} className="flex flex-col gap-4 rounded-card bg-surface-1 p-5">
+                            <div className="flex flex-col gap-2">
+                                <div className="h-6 w-1/2 animate-pulse rounded-chip bg-surface-2" />
+                                <div className="h-4 w-1/3 animate-pulse rounded-chip bg-surface-2" />
+                            </div>
+                            <div className="grid grid-cols-3 gap-2">
+                                {[1, 2, 3].map((m) => (
+                                    <div key={m} className="h-16 animate-pulse rounded-control bg-surface-2" />
+                                ))}
+                            </div>
+                            <div className="flex gap-2">
+                                <div className="h-12 flex-1 animate-pulse rounded-control bg-surface-2" />
+                                <div className="h-12 w-20 animate-pulse rounded-control bg-surface-2" />
+                                <div className="h-12 w-20 animate-pulse rounded-control bg-surface-2" />
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            ) : errors.routines ? (
+                <div role="alert" className="flex flex-col items-center gap-3 rounded-card border border-error bg-surface-1 p-8 text-center">
+                    <p className="font-semibold text-error">{errors.routines}</p>
+                    <button type="button" onClick={() => reload('routines')} className="min-h-11 rounded-control border-2 border-accent px-5 text-sm font-semibold">Retry</button>
+                </div>
+            ) : routines.length === 0 ? (
                 <Card className="flex flex-col items-center gap-4 py-12 text-center">
                     <p className="text-muted">No routines yet.</p>
                     <Button to="/routines/new">Build your first routine</Button>
@@ -70,8 +110,8 @@ export default function Routines(){
                                         <Button variant="secondary" to={`/routines/${r.id}/edit`} aria-label={`Edit ${r.name}`}>
                                             Edit
                                         </Button>
-                                        <Button variant="ghost" onClick={() => handleDelete(r)} aria-label={`Delete ${r.name}`} className="text-error">
-                                            Delete
+                                        <Button variant="ghost" onClick={() => handleDelete(r)} disabled={deletingId === r.id} aria-label={`Delete ${r.name}`} className="text-error">
+                                            {deletingId === r.id ? 'Deleting…' : 'Delete'}
                                         </Button>
                                     </div>
                                 </Card>
